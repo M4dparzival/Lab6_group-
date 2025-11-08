@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deque Operations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/queue">Queue</a>
+        <a href="/deque">Deque</a>
+        <a href="/works">Works</a>
+    </nav>
+    <div class="container">
+        <h1>Deque Operations</h1>
+        <form method="post">
+            <label for="action">Choose Action:</label>
+            <select id="action" name="action" onchange="toggleValueInput()">
+                <option value="">Select...</option>
+                <option value="push_front">Push Front</option>
+                <option value="push_back">Push Back</option>
+                <option value="pop_front">Pop Front</option>
+                <option value="pop_back">Pop Back</option>
+            </select>
+            <div id="value-container" style="display: none;">
+                <label for="value">Value:</label>
+                <input type="text" id="value" name="value">
+            </div>
+            <button type="submit">Execute</button>
+        </form>
+        <h2>Current Deque:</h2>
+        <p>{{ deque_display }}</p>
+    </div>
+    <script>
+        function toggleValueInput() {
+            var action = document.getElementById("action").value;
+            var container = document.getElementById("value-container");
+            if (action === "push_front" || action === "push_back") {
+                container.style.display = "block";
+                document.getElementById("value").required = true;
+            } else {
+                container.style.display = "none";
+                document.getElementById("value").required = false;
+            }
+        }
+    </script>
+</body>
+</html>
